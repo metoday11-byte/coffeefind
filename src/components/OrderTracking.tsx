@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Search, Package, Truck, CheckCircle, Coffee } from 'lucide-react';
+import { useAppContext } from '../context/AppContext';
 
 export const OrderTracking = () => {
+  const { t } = useAppContext();
   const [orderId, setOrderId] = useState('');
   const [isSearching, setIsSearching] = useState(false);
   const [foundOrder, setFoundOrder] = useState<any>(null);
@@ -15,12 +17,12 @@ export const OrderTracking = () => {
       setIsSearching(false);
       setFoundOrder({
         id: orderId,
-        status: 'Shipping',
+        status: t('step_shipping'),
         steps: [
-          { label: 'Order Placed', completed: true },
-          { label: 'Roasting', completed: true },
-          { label: 'Shipping', completed: true, active: true },
-          { label: 'Delivered', completed: false },
+          { label: t('step_placed'), completed: true },
+          { label: t('step_roasting'), completed: true },
+          { label: t('step_shipping'), completed: true, active: true },
+          { label: t('step_delivered'), completed: false },
         ],
       });
     }, 1500);
@@ -29,14 +31,14 @@ export const OrderTracking = () => {
   return (
     <div className="pt-32 pb-20 px-6 max-w-3xl mx-auto">
       <div className="text-center mb-16">
-        <h1 className="text-5xl font-serif mb-4">Track Your Archive</h1>
-        <p className="text-espresso/60 tracking-widest uppercase text-xs">Real-time roasting & delivery status</p>
+        <h1 className="text-5xl font-serif mb-4">{t('track_title')}</h1>
+        <p className="text-espresso/60 tracking-widest uppercase text-xs">{t('track_subtitle')}</p>
       </div>
 
       <form onSubmit={handleSearch} className="flex gap-4 mb-20">
         <input
           type="text"
-          placeholder="Enter Order ID (e.g. #CA-1234)"
+          placeholder={t('track_placeholder')}
           value={orderId}
           onChange={(e) => setOrderId(e.target.value)}
           className="flex-1 bg-white border border-espresso/10 px-6 py-4 outline-none focus:border-gold transition-colors font-serif"
@@ -47,7 +49,7 @@ export const OrderTracking = () => {
           disabled={isSearching}
           className="bg-espresso text-white px-10 py-4 tracking-widest uppercase text-xs hover:bg-gold transition-colors disabled:opacity-50"
         >
-          {isSearching ? 'Searching...' : 'Track'}
+          {isSearching ? t('searching') : t('track_button')}
         </button>
       </form>
 
@@ -55,11 +57,11 @@ export const OrderTracking = () => {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white p-12 border border-espresso/10">
           <div className="flex justify-between items-center mb-12">
             <div>
-              <p className="text-[10px] tracking-widest uppercase text-espresso/40 mb-1">Order ID</p>
+              <p className="text-[10px] tracking-widest uppercase text-espresso/40 mb-1">{t('order_id')}</p>
               <p className="font-serif text-xl">{foundOrder.id}</p>
             </div>
             <div className="text-right">
-              <p className="text-[10px] tracking-widest uppercase text-espresso/40 mb-1">Status</p>
+              <p className="text-[10px] tracking-widest uppercase text-espresso/40 mb-1">{t('status')}</p>
               <p className="text-gold font-bold tracking-widest uppercase text-xs">{foundOrder.status}</p>
             </div>
           </div>

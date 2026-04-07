@@ -4,9 +4,11 @@ import { BEANS } from '../data/mockData';
 import { formatCurrency } from '../lib/utils';
 import { Link } from 'react-router-dom';
 import { Filter } from 'lucide-react';
+import { useAppContext } from '../context/AppContext';
 
 export const ProductGrid = () => {
   const [activeFilter, setActiveFilter] = useState('All');
+  const { t } = useAppContext();
   const filters = ['All', 'Light', 'Medium', 'Dark'];
 
   const filteredBeans = activeFilter === 'All' ? BEANS : BEANS.filter((b) => b.roastLevel === activeFilter);
@@ -15,8 +17,8 @@ export const ProductGrid = () => {
     <div className="max-w-7xl mx-auto px-6 py-20">
       <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
         <div>
-          <h2 className="text-5xl font-serif mb-4">The Collection</h2>
-          <p className="text-espresso/60 tracking-widest uppercase text-xs">Small batch, ethically sourced.</p>
+          <h2 className="text-5xl font-serif mb-4">{t('collection_title')}</h2>
+          <p className="text-espresso/60 tracking-widest uppercase text-xs">{t('collection_subtitle')}</p>
         </div>
 
         <div className="flex items-center gap-4 border-b border-espresso/10 pb-2">
@@ -58,7 +60,7 @@ export const ProductGrid = () => {
                 </div>
               </div>
               <h3 className="font-serif text-xl mb-1 group-hover:text-gold transition-colors">{bean.name}</h3>
-              <p className="text-espresso/50 text-xs tracking-widest uppercase mb-4">{bean.roastLevel} Roast</p>
+              <p className="text-espresso/50 text-xs tracking-widest uppercase mb-4">{bean.roastLevel} {t('roast_level')}</p>
               <p className="font-medium">{formatCurrency(bean.price)}</p>
             </Link>
           </motion.div>

@@ -9,7 +9,7 @@ import { Star, ChevronRight, Droplets, Coffee, Wind, Plus, Minus, ArrowLeft } fr
 export const ProductDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { addToCart } = useAppContext();
+  const { addToCart, t } = useAppContext();
   const bean = BEANS.find((b) => b.id === id);
   const [quantity, setQuantity] = useState(1);
 
@@ -17,13 +17,12 @@ export const ProductDetail = () => {
 
   const handleAddToCart = () => {
     addToCart({ ...bean, quantity });
-    // Optional: show toast or navigate to cart
   };
 
   return (
     <div className="pt-32 pb-20 px-6 max-w-7xl mx-auto">
       <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-espresso/40 hover:text-espresso text-xs tracking-widest uppercase mb-12 transition-colors">
-        <ArrowLeft className="w-4 h-4" /> Back to Collection
+        <ArrowLeft className="w-4 h-4" /> {t('return_home')}
       </button>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 mb-32">
@@ -34,7 +33,7 @@ export const ProductDetail = () => {
 
         {/* Info Section */}
         <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="flex flex-col">
-          <p className="text-gold tracking-widest uppercase text-xs mb-4">{bean.origin} — {bean.roastLevel} Roast</p>
+          <p className="text-gold tracking-widest uppercase text-xs mb-4">{bean.origin} — {bean.roastLevel} {t('roast_level')}</p>
           <h1 className="text-5xl md:text-6xl font-serif mb-6">{bean.name}</h1>
           <p className="text-2xl mb-8">{formatCurrency(bean.price)}</p>
           <p className="text-espresso/70 leading-relaxed mb-10">{bean.description}</p>
@@ -76,7 +75,7 @@ export const ProductDetail = () => {
               onClick={handleAddToCart}
               className="flex-1 bg-espresso text-white py-4 tracking-widest uppercase text-sm hover:bg-gold transition-colors"
             >
-              Add to Bag
+              {t('add_to_bag')}
             </button>
           </div>
 
@@ -93,7 +92,7 @@ export const ProductDetail = () => {
 
       {/* Brewing Guide */}
       <div className="mb-32">
-        <h2 className="text-4xl font-serif mb-12 text-center italic">Brewing Guide</h2>
+        <h2 className="text-4xl font-serif mb-12 text-center italic">{t('brewing_guide')}</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {bean.brewingGuide.map((guide, idx) => (
             <motion.div
@@ -114,7 +113,7 @@ export const ProductDetail = () => {
 
       {/* Photo Reviews Simulation */}
       <div>
-        <h2 className="text-4xl font-serif mb-12 text-center">Community Notes</h2>
+        <h2 className="text-4xl font-serif mb-12 text-center">{t('community_notes')}</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
             'https://images.unsplash.com/photo-1497933321188-941f9ad36b12?q=80&w=2069&auto=format&fit=crop',

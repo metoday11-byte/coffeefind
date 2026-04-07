@@ -41,7 +41,7 @@ const QUESTIONS = [
 export const CurationQuiz = () => {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<any>({});
-  const { setQuizResult } = useAppContext();
+  const { setQuizResult, t } = useAppContext();
   const [isFinished, setIsFinished] = useState(false);
 
   const handleSelect = (value: any) => {
@@ -76,7 +76,7 @@ export const CurationQuiz = () => {
             exit={{ opacity: 0, x: -20 }}
             className="text-center"
           >
-            <p className="text-gold tracking-widest uppercase text-xs mb-4">Step {step + 1} of 3</p>
+            <p className="text-gold tracking-widest uppercase text-xs mb-4">{t('quiz_step')} {step + 1} of 3</p>
             <h2 className="text-4xl font-serif mb-4">{QUESTIONS[step].title}</h2>
             <p className="text-espresso/60 mb-12">{QUESTIONS[step].description}</p>
 
@@ -100,8 +100,8 @@ export const CurationQuiz = () => {
             animate={{ opacity: 1, scale: 1 }}
             className="text-center"
           >
-            <p className="text-gold tracking-widest uppercase text-xs mb-4">Your Perfect Match</p>
-            <h2 className="text-5xl font-serif mb-10">The Archive Recommends</h2>
+            <p className="text-gold tracking-widest uppercase text-xs mb-4">{t('quiz_match')}</p>
+            <h2 className="text-5xl font-serif mb-10">{t('quiz_recommend')}</h2>
 
             <div className="bg-white p-8 md:p-12 border border-espresso/10 flex flex-col md:flex-row gap-10 items-center text-left">
               <img
@@ -125,10 +125,10 @@ export const CurationQuiz = () => {
                     to={`/product/${recommendedBean.id}`}
                     className="bg-espresso text-white px-8 py-3 text-xs tracking-widest uppercase flex items-center gap-2 hover:bg-gold transition-colors"
                   >
-                    View Details <ArrowRight className="w-4 h-4" />
+                    {t('view_details')} <ArrowRight className="w-4 h-4" />
                   </Link>
                   <button onClick={reset} className="text-espresso/40 hover:text-espresso flex items-center gap-2 text-xs tracking-widest uppercase">
-                    <RotateCcw className="w-4 h-4" /> Retake
+                    <RotateCcw className="w-4 h-4" /> {t('retake')}
                   </button>
                 </div>
               </div>
